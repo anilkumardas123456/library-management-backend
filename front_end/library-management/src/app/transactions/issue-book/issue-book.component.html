@@ -1,0 +1,55 @@
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div class="card-body">
+
+      <h3>Issue Book</h3>
+
+      <form (ngSubmit)="issueBook()">
+
+        <div class="mb-3">
+
+          <label>Select Member</label>
+
+          <select class="form-select" [(ngModel)]="memberId" name="memberId">
+
+            <option *ngFor="let member of members" [value]="member.id">
+
+              {{member.name}}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="mb-3">
+
+          <label>Select Book</label>
+
+          <select class="form-select" [(ngModel)]="bookId" name="bookId">
+
+            <option *ngFor="let book of books" [value]="book.id">
+
+              {{book.title}}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <button class="btn btn-primary">
+
+          Issue Book
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

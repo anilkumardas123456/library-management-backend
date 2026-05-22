@@ -1,0 +1,71 @@
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between mb-3">
+
+            <h3>Members</h3>
+
+            <button class="btn btn-primary" routerLink="/members/add">
+
+                Add Member
+
+            </button>
+
+        </div>
+
+        <table class="table table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let member of members">
+
+                    <td>{{member.name}}</td>
+                    <td>{{member.email}}</td>
+
+                    <td>
+
+                        <span class="badge bg-success" *ngIf="member.status === 'ACTIVE'">
+
+                            ACTIVE
+
+                        </span>
+
+                        <span class="badge bg-danger" *ngIf="member.status === 'INACTIVE'">
+
+                            INACTIVE
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

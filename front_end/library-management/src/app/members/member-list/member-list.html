@@ -1,0 +1,28 @@
+<button class="btn btn-primary mb-2" (click)="openAdd()">
+    + Add Member
+</button>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let m of members">
+            <td>{{ m.name }}</td>
+            <td>{{ m.email }}</td>
+
+            <td class="flex">
+                <button class="btn btn-sm btn-warning" (click)="edit(m)">Edit</button>
+                <button class="btn btn-sm btn-danger" (click)="delete(m.id)">Delete</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<app-member-form *ngIf="showForm" [member]="selectedMember" (close)="closeForm()">
+</app-member-form>

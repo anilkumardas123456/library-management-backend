@@ -1,0 +1,46 @@
+<div class="card shadow border-0">
+
+  <div class="card-body">
+
+    <h3>Return Book</h3>
+
+    <table class="table">
+
+      <thead class="table-dark">
+
+        <tr>
+          <th>Book</th>
+          <th>Member</th>
+          <th>Issued Date</th>
+          <th>Action</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let transaction of transactions">
+
+          <td>{{transaction.book.title}}</td>
+          <td>{{transaction.member.name}}</td>
+          <td>{{transaction.issuedAt}}</td>
+
+          <td>
+
+            <button class="btn btn-success btn-sm">
+
+              Return
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

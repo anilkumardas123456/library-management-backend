@@ -1,0 +1,114 @@
+<div class="container mt-4">
+
+    <h3>📚 Transactions</h3>
+
+    <!-- ISSUE BUTTON -->
+    <button class="btn btn-primary mb-3" (click)="openModal()">
+        + Issue Book
+    </button>
+
+    <!-- TABLE -->
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Member</th>
+                <th>Book</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let t of transactions">
+
+                <td>{{ t.id }}</td>
+
+                <!-- 👇 Member Name -->
+                <td>
+                    {{ t.member?.name }}
+                    <br>
+                    <small class="text-muted">{{ t.member?.email }}</small>
+                </td>
+
+                <!-- 👇 Book Title -->
+                <td>
+                    {{ t.book?.title }}
+                    <br>
+                    <small class="text-muted">{{ t.book?.author }}</small>
+                </td>
+
+                <!-- Status -->
+                <td>
+                    <span [class]="t.returnedAt ? 'text-success' : 'text-danger'">
+                        {{ t.returnedAt ? 'Returned' : 'Issued' }}
+                    </span>
+                </td>
+
+                <!-- Action -->
+                <td>
+                    <button *ngIf="!t.returnedAt" class="btn btn-warning btn-sm" (click)="returnBook(t.id)">
+                        Return
+                    </button>
+                </td>
+
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+
+<div class="modal d-block" *ngIf="showModal" style="background: rgba(0,0,0,0.5)">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content p-3">
+
+            <h5>📚 Issue Book</h5>
+
+            <!-- MEMBER DROPDOWN -->
+            <label>Member</label>
+            <select class="form-select mb-2" [(ngModel)]="memberId">
+
+                <option value="">Select Member</option>
+
+                <option *ngFor="let m of members" [value]="m.id">
+                    {{ m.name }} ({{ m.email }})
+                </option>
+
+            </select>
+
+            <!-- BOOK DROPDOWN -->
+            <label>Book</label>
+            <select class="form-select mb-2" [(ngModel)]="bookId">
+
+                <option value="">Select Book</option>
+
+                <option *ngFor="let b of books" [value]="b.id">
+                    {{ b.title }} - {{ b.author }}
+                </option>
+
+            </select>
+
+            <!-- BUTTONS -->
+            <div class="d-flex gap-2">
+
+                <button class="btn btn-success w-100" (click)="issueBook()">
+                    Issue
+                </button>
+
+                <button class="btn btn-secondary w-100" (click)="closeModal()">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,24 @@
+<div class="modal-backdrop">
+    <div class="modal-content p-3 bg-white">
+
+        <h4>{{book ? 'Edit Book' : 'Add Book'}}</h4>
+
+        <form [formGroup]="bookForm" (ngSubmit)="saveBook()">
+
+            <input formControlName="title" placeholder="Title" class="form-control mb-2">
+            <input formControlName="author" placeholder="Author" class="form-control mb-2">
+            <input formControlName="isbn" placeholder="ISBN" class="form-control mb-2">
+            <input formControlName="category" placeholder="Category" class="form-control mb-2">
+            <input formControlName="totalCopies" type="number" class="form-control mb-2">
+            <input formControlName="availableCopies" type="number" class="form-control mb-2">
+            <input formControlName="shelfLocation" class="form-control mb-2">
+
+            <button class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+</div>
